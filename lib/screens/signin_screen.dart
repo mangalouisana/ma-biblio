@@ -1,168 +1,176 @@
 import 'package:flutter/material.dart';
+import '../constants/app_colors.dart';
 
-class SigninScreen extends StatelessWidget {
+class SigninScreen extends StatefulWidget {
   const SigninScreen({super.key});
+
+  @override
+  State<SigninScreen> createState() => _SigninScreenState();
+}
+
+class _SigninScreenState extends State<SigninScreen> {
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+  bool _obscurePassword = true;
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  void _soumettreConnexion() {
+    final email = _emailController.text.trim();
+    final password = _passwordController.text;
+
+    if (email.isEmpty || password.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Veuillez renseigner votre e-mail et votre mot de passe.',
+          ),
+          backgroundColor: Colors.redAccent,
+        ),
+      );
+      return;
+    }
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Connexion réussie'),
+        backgroundColor: AppColors.darkMoka,
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFDFBF7),
+      backgroundColor: AppColors.parchemin,
       body: SafeArea(
         child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // --- SECTION HAUTE : En-tête épuré avec l'icône menu ---
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 24.0,
-                  vertical: 16.0,
-                ),
-                child: Row(
-                  children: [
-                    IconButton(
-                      icon: const Icon(Icons.menu, color: Color(0xFF6D4C41)),
-                      onPressed: () => Navigator.pop(context),
-                    ),
-                    const Expanded(
-                      child: Center(
-                        child: Text(
-                          'Papyrus Pro',
-                          style: TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
-                            fontFamily: 'Serif',
-                            color: Color(0xFF6D4C41),
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(
-                      width: 48,
-                    ), // Pour équilibrer le titre au centre
-                  ],
+              const SizedBox(height: 16),
+              const Text(
+                'Papyrus Pro',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 26,
+                  fontWeight: FontWeight.bold,
+                  fontFamily: 'Serif',
+                  color: AppColors.moka,
                 ),
               ),
-
-              const SizedBox(height: 60),
-
-              // --- CONTeneur Moka/Brun centralisé pour la connexion ---
-              Container(
-                margin: const EdgeInsets.symmetric(horizontal: 20),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF6D4C41),
-                  borderRadius: BorderRadius.circular(25),
+              const SizedBox(height: 6),
+              const Text(
+                'Connexion à votre espace',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 13,
+                  color: Colors.grey,
+                  fontStyle: FontStyle.italic,
                 ),
-                padding: const EdgeInsets.all(28.0),
+              ),
+              const SizedBox(height: 28),
+              Container(
+                padding: const EdgeInsets.all(24),
+                decoration: BoxDecoration(
+                  color: AppColors.moka,
+                  borderRadius: BorderRadius.circular(28),
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Center(
-                      child: Icon(
-                        Icons.menu_book,
-                        size: 32,
-                        color: Colors.white,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
                     const Text(
-                      'Connexion à votre compte',
-                      textAlign: TextAlign.center,
+                      'Se connecter',
                       style: TextStyle(
-                        fontSize: 20,
+                        fontSize: 24,
                         fontWeight: FontWeight.bold,
-                        color: Colors.white,
                         fontFamily: 'Serif',
+                        color: Colors.white,
                       ),
                     ),
-                    const SizedBox(height: 24),
-
-                    // Champ E-mail
+                    const SizedBox(height: 20),
                     TextField(
-                      style: const TextStyle(color: Colors.white, fontSize: 13),
+                      controller: _emailController,
+                      keyboardType: TextInputType.emailAddress,
+                      style: const TextStyle(color: Colors.white),
                       decoration: InputDecoration(
                         hintText: 'E-mail',
-                        hintStyle: const TextStyle(
-                          color: Colors.white54,
-                          fontSize: 13,
-                        ),
+                        hintStyle: const TextStyle(color: Colors.white70),
                         prefixIcon: const Icon(
                           Icons.email_outlined,
                           color: Colors.white70,
-                          size: 18,
                         ),
                         filled: true,
-                        fillColor: Colors.white.withOpacity(0.12),
-                        contentPadding: const EdgeInsets.symmetric(
-                          vertical: 12,
-                          horizontal: 12,
-                        ),
+                        fillColor: Colors.white.withValues(alpha: 0.12),
                         border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(14),
                           borderSide: BorderSide.none,
                         ),
                       ),
                     ),
-                    const SizedBox(height: 16),
-
-                    // Champ Mot de passe
+                    const SizedBox(height: 14),
                     TextField(
-                      obscureText: true,
-                      style: const TextStyle(color: Colors.white, fontSize: 13),
+                      controller: _passwordController,
+                      obscureText: _obscurePassword,
+                      style: const TextStyle(color: Colors.white),
                       decoration: InputDecoration(
                         hintText: 'Mot de passe',
-                        hintStyle: const TextStyle(
-                          color: Colors.white54,
-                          fontSize: 13,
-                        ),
+                        hintStyle: const TextStyle(color: Colors.white70),
                         prefixIcon: const Icon(
                           Icons.lock_outline,
                           color: Colors.white70,
-                          size: 18,
                         ),
-                        suffixIcon: const Icon(
-                          Icons.visibility_off,
-                          color: Colors.white70,
-                          size: 18,
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            _obscurePassword
+                                ? Icons.visibility_off
+                                : Icons.visibility,
+                            color: Colors.white70,
+                          ),
+                          onPressed: () {
+                            setState(() {
+                              _obscurePassword = !_obscurePassword;
+                            });
+                          },
                         ),
                         filled: true,
-                        fillColor: Colors.white.withOpacity(0.12),
-                        contentPadding: const EdgeInsets.symmetric(
-                          vertical: 12,
-                          horizontal: 12,
-                        ),
+                        fillColor: Colors.white.withValues(alpha: 0.12),
                         border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(14),
                           borderSide: BorderSide.none,
                         ),
                       ),
                     ),
-                    const SizedBox(height: 24),
-
-                    // Bouton Se connecter
-                    ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFFD7CCC8),
-                        foregroundColor: const Color(0xFF3E2723),
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(30),
-                        ),
-                        elevation: 2,
-                      ),
-                      onPressed: () {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Connexion réussie !'),
-                            backgroundColor: Color(0xFF6D4C41),
+                    const SizedBox(height: 22),
+                    SizedBox(
+                      height: 48,
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.beigeClair,
+                          foregroundColor: AppColors.darkMoka,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(28),
                           ),
-                        );
-                      },
-                      child: const Text(
-                        'Se connecter',
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.bold,
                         ),
+                        onPressed: _soumettreConnexion,
+                        child: const Text(
+                          'Se connecter',
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text(
+                        'Retour à l’inscription',
+                        style: TextStyle(color: Colors.white70),
                       ),
                     ),
                   ],

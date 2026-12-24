@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../constants/app_colors.dart';
 import 'signin_screen.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -92,7 +93,7 @@ class _SignupScreenState extends State<SignupScreen>
                 Text('Inscription validée avec succès ! Bienvenue.'),
               ],
             ),
-            backgroundColor: const Color(0xFF6D4C41),
+            backgroundColor: AppColors.moka,
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
@@ -130,7 +131,7 @@ class _SignupScreenState extends State<SignupScreen>
         _hasMinLength && _hasUppercase && _hasLowercase && _hasDigit;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFDFBF7), // Coloris Parchemin
+      backgroundColor: AppColors.parchemin,
       body: SafeArea(
         child: FadeTransition(
           opacity: _fadeAnimation,
@@ -138,7 +139,6 @@ class _SignupScreenState extends State<SignupScreen>
             physics: const BouncingScrollPhysics(),
             child: Column(
               children: [
-                // --- SECTION HAUTE : En-tête & Illustration ---
                 Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 24.0,
@@ -153,7 +153,7 @@ class _SignupScreenState extends State<SignupScreen>
                             children: const [
                               CircleAvatar(
                                 radius: 4,
-                                backgroundColor: Color(0xFF6D4C41),
+                                backgroundColor: AppColors.moka,
                               ),
                               SizedBox(width: 4),
                               CircleAvatar(
@@ -163,7 +163,7 @@ class _SignupScreenState extends State<SignupScreen>
                               SizedBox(width: 4),
                               CircleAvatar(
                                 radius: 4,
-                                backgroundColor: Color(0xFFD7CCC8),
+                                backgroundColor: AppColors.beigeClair,
                               ),
                             ],
                           ),
@@ -173,13 +173,13 @@ class _SignupScreenState extends State<SignupScreen>
                               fontSize: 24,
                               fontWeight: FontWeight.bold,
                               fontFamily: 'Serif',
-                              color: Color(0xFF6D4C41),
+                              color: AppColors.moka,
                               letterSpacing: 0.5,
                             ),
                           ),
                           const Icon(
                             Icons.menu_book_rounded,
-                            color: Color(0xFF6D4C41),
+                            color: AppColors.moka,
                           ),
                         ],
                       ),
@@ -193,16 +193,14 @@ class _SignupScreenState extends State<SignupScreen>
                         ),
                       ),
                       const SizedBox(height: 16),
-
-                      // Boîte élégante avec effet d'ombre douce
                       Container(
                         height: 85,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFEFEBE9),
+                          color: AppColors.grisFond,
                           borderRadius: BorderRadius.circular(20),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.04),
+                              color: Colors.black.withValues(alpha: 0.04),
                               blurRadius: 10,
                               offset: const Offset(0, 4),
                             ),
@@ -214,7 +212,7 @@ class _SignupScreenState extends State<SignupScreen>
                             Icon(
                               Icons.menu_book,
                               size: 32,
-                              color: Color(0xFF6D4C41),
+                              color: AppColors.moka,
                             ),
                             SizedBox(width: 25),
                             Icon(
@@ -234,14 +232,11 @@ class _SignupScreenState extends State<SignupScreen>
                     ],
                   ),
                 ),
-
                 const SizedBox(height: 10),
-
-                // --- SECTION BASSE : Formulaire Moka ---
                 Container(
                   width: double.infinity,
                   decoration: const BoxDecoration(
-                    color: Color(0xFF6D4C41),
+                    color: AppColors.moka,
                     borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(35),
                       topRight: Radius.circular(35),
@@ -270,8 +265,6 @@ class _SignupScreenState extends State<SignupScreen>
                           ),
                         ),
                         const SizedBox(height: 20),
-
-                        // 1. Nom complet
                         _buildStyledTextField(
                           controller: _nameController,
                           label: 'Nom complet',
@@ -280,8 +273,6 @@ class _SignupScreenState extends State<SignupScreen>
                           validatorMsg: 'Veuillez entrer votre nom',
                         ),
                         const SizedBox(height: 14),
-
-                        // 2. E-mail
                         _buildStyledTextField(
                           controller: _emailController,
                           label: 'E-mail',
@@ -291,8 +282,6 @@ class _SignupScreenState extends State<SignupScreen>
                           validatorMsg: 'Veuillez entrer un email valide',
                         ),
                         const SizedBox(height: 14),
-
-                        // 3. Mot de passe
                         _buildStyledTextField(
                           controller: _passwordController,
                           label: 'Mot de passe',
@@ -317,8 +306,6 @@ class _SignupScreenState extends State<SignupScreen>
                           validatorMsg: 'Mot de passe requis',
                         ),
                         const SizedBox(height: 8),
-
-                        // Indicateur dynamique de sécurité
                         AnimatedContainer(
                           duration: const Duration(milliseconds: 300),
                           padding: const EdgeInsets.symmetric(
@@ -327,8 +314,8 @@ class _SignupScreenState extends State<SignupScreen>
                           ),
                           decoration: BoxDecoration(
                             color: isPasswordValid
-                                ? Colors.green.withOpacity(0.2)
-                                : Colors.black.withOpacity(0.08),
+                                ? Colors.green.withValues(alpha: 0.2)
+                                : Colors.black.withValues(alpha: 0.08),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Row(
@@ -358,8 +345,6 @@ class _SignupScreenState extends State<SignupScreen>
                           ),
                         ),
                         const SizedBox(height: 14),
-
-                        // 4. Niveau
                         _buildStyledTextField(
                           controller: _niveauController,
                           label: 'Niveau (4-8 car. alphanumériques)',
@@ -368,8 +353,6 @@ class _SignupScreenState extends State<SignupScreen>
                           maxLength: 8,
                         ),
                         const SizedBox(height: 6),
-
-                        // 5. Se souvenir de moi
                         Row(
                           children: [
                             SizedBox(
@@ -378,7 +361,7 @@ class _SignupScreenState extends State<SignupScreen>
                               child: Checkbox(
                                 value: _seSouvenirDeMoi,
                                 activeColor: Colors.white,
-                                checkColor: const Color(0xFF6D4C41),
+                                checkColor: AppColors.moka,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(4),
                                 ),
@@ -400,15 +383,13 @@ class _SignupScreenState extends State<SignupScreen>
                           ],
                         ),
                         const SizedBox(height: 22),
-
-                        // Bouton principal Suivant animé
                         AnimatedContainer(
                           duration: const Duration(milliseconds: 200),
                           height: 50,
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFFD7CCC8),
-                              foregroundColor: const Color(0xFF3E2723),
+                              backgroundColor: AppColors.beigeClair,
+                              foregroundColor: AppColors.darkMoka,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(30),
                               ),
@@ -422,7 +403,7 @@ class _SignupScreenState extends State<SignupScreen>
                                     child: CircularProgressIndicator(
                                       strokeWidth: 2.5,
                                       valueColor: AlwaysStoppedAnimation<Color>(
-                                        Color(0xFF3E2723),
+                                        AppColors.darkMoka,
                                       ),
                                     ),
                                   )
@@ -437,8 +418,6 @@ class _SignupScreenState extends State<SignupScreen>
                           ),
                         ),
                         const SizedBox(height: 18),
-
-                        // Redirection Connexion
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -482,7 +461,6 @@ class _SignupScreenState extends State<SignupScreen>
     );
   }
 
-  // Widget champ de texte stylisé & nettoyé
   Widget _buildStyledTextField({
     required TextEditingController controller,
     required String label,
@@ -509,7 +487,7 @@ class _SignupScreenState extends State<SignupScreen>
         suffixIcon: suffixIcon,
         counterText: '',
         filled: true,
-        fillColor: Colors.white.withOpacity(0.12),
+        fillColor: Colors.white.withValues(alpha: 0.12),
         contentPadding: const EdgeInsets.symmetric(
           vertical: 14,
           horizontal: 16,
@@ -521,13 +499,13 @@ class _SignupScreenState extends State<SignupScreen>
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
           borderSide: BorderSide(
-            color: Colors.white.withOpacity(0.1),
+            color: Colors.white.withValues(alpha: 0.1),
             width: 1,
           ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: Color(0xFFD7CCC8), width: 1.5),
+          borderSide: const BorderSide(color: AppColors.beigeClair, width: 1.5),
         ),
         errorStyle: const TextStyle(color: Colors.yellowAccent, fontSize: 11),
       ),
