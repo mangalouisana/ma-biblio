@@ -29,3 +29,4 @@ class PapyrusAppBar extends StatelessWidget implements PreferredSizeWidget {
     );
   }
 }
+flutter analyze
